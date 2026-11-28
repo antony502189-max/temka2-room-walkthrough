@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ece8df">
   <meta name="description" content="Прогулка по комнате в 3D. Осматривайтесь, перемещайтесь и выбирайте удобные ракурсы.">
-  <title>Комната 2 · прогулка в 3D</title>
+  <title>Падарожжа па Беларусі · Комната 2</title>
   <!--ROOM_STYLE-->
 </head>
 <body>
@@ -14,14 +14,14 @@
     <header class="topbar">
       <div class="identity"><span class="mark" aria-hidden="true">⌑</span><div><span class="eyebrow">ИНТЕРАКТИВНЫЙ ИНТЕРЬЕР</span><h1>Комната 2<span class="title-dot">.</span></h1></div></div>
       <nav class="mode-switch" aria-label="Режим просмотра"><button id="walk-mode" class="selected" aria-pressed="true" disabled>Прогулка</button><button id="orbit-mode" aria-pressed="false" disabled>Осмотр</button></nav>
-      <div class="tools"><button id="reset" class="tool-button" title="Вернуться в начало" aria-label="Вернуться в начало" disabled>↺</button><button id="help" class="tool-button" title="Управление" aria-label="Помощь по управлению">?</button><button id="fullscreen" class="tool-button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
+      <div class="tools"><button id="reset" class="tool-button" title="Вернуться в начало" aria-label="Вернуться в начало" disabled>↺</button><button id="reference" class="tool-button ref-button" aria-label="Открыть фото-референс">Фото</button><button id="help" class="tool-button" title="Управление" aria-label="Помощь по управлению">?</button><button id="fullscreen" class="tool-button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
     </header>
 
     <section class="welcome" id="welcome" aria-labelledby="welcome-title">
       <div class="welcome-card">
         <div class="eyebrow"><span class="live-dot"></span> ПРОСТРАНСТВО ДЛЯ ОСМОТРА</div>
-        <h2 id="welcome-title">Загляните<br>в новую комнату.</h2>
-        <p>Пройдитесь по помещению, посмотрите по сторонам и рассмотрите детали.</p>
+        <h2 id="welcome-title">Падарожжа<br>па Беларусі</h2>
+        <p>Осмотрите панно вблизи — по обе стороны двери показаны шесть областей Беларуси и Минск.</p>
         <div class="loading" id="loading"><span id="load-text">Подготавливаем комнату…</span><div class="load-track"><i id="load-progress"></i></div></div>
         <button id="start" class="primary" disabled><span>Начать прогулку</span><span aria-hidden="true">↗</span></button>
         <div class="start-note">WASD / стрелки — движение<br>Мышь или перетаскивание — взгляд</div>
@@ -45,6 +45,7 @@
     <aside class="minimap" id="minimap" hidden aria-label="Ваше положение на плане комнаты"><div class="map-heading">ВЫ ЗДЕСЬ <button id="map-close" aria-label="Закрыть план">×</button></div><svg id="map-svg" role="img" aria-label="План комнаты и текущее положение" viewBox="0 0 160 280"><path id="map-floor"></path><path id="map-safe"></path><g id="map-player"><path d="M0 -8 L-5 6 L0 3 L5 6 Z"></path></g></svg><span class="map-note">Закрытые двери не открываются</span></aside>
     <div id="touch-controls" hidden><div id="joystick" role="application" aria-label="Джойстик перемещения"><i id="joystick-thumb"></i></div><span>Движение</span><div class="touch-look-hint">Проведите справа,<br>чтобы осмотреться</div></div>
 
+    <dialog id="reference-dialog"><div class="dialog-top"><h2>Фото-референс</h2><button id="reference-close" class="tool-button" aria-label="Закрыть">×</button></div><img id="reference-photo" alt="Исходный эскиз панно на стенах слева и справа от двери"><details><summary>Геральдика и карта Беларуси</summary><p>На панно воспроизведён эскиз. Для сверки здесь приведены региональные гербы, герб Минска и карта по геоданным.</p><div id="symbol-list"></div><a href="https://github.com/antony502189-max/temka2-room-walkthrough/blob/main/assets/belarus/symbols/SOURCES.md" target="_blank" rel="noopener">Источники изображений</a></details></dialog>
     <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><span class="eyebrow">КОМНАТА 2 · 3D</span><button id="close-help" class="tool-button" aria-label="Закрыть помощь">×</button></div><h2 id="help-title">Как осмотреть комнату</h2><dl><dt>Перемещение</dt><dd>WASD или стрелки. На сенсорном экране — круглый джойстик слева.</dd><dt>Поворот камеры</dt><dd>Удерживайте кнопку мыши и двигайте её. На телефоне — проведите по свободной части экрана. Кнопка «Управлять мышью» включает свободный поворот без удерживания.</dd><dt>Осмотр целиком</dt><dd>Выберите «Осмотр»: вращайте комнату мышью, приближайте колесом или жестом. Потолок временно скрывается, чтобы интерьер был виден сверху.</dd><dt>Выход и возврат</dt><dd>Esc освобождает курсор. Кнопка ↺ возвращает в начало. Точки обзора слева перемещают к удобным ракурсам.</dd></dl><p class="help-note">Комната открывается из вашей модели. Стены, закрытые двери и предметы ограничивают ходьбу.</p><button id="help-done" class="primary">Понятно</button></dialog>
     <section id="fatal-error" hidden role="alert"><div class="error-card"><span class="eyebrow">НЕ УДАЛОСЬ ОТКРЫТЬ КОМНАТУ</span><h2>Давайте попробуем ещё раз.</h2><p id="error-message"></p><button id="retry" class="primary">Перезагрузить</button></div></section>
     <output id="verification-state" hidden aria-hidden="true"></output>

@@ -217,6 +217,7 @@ async function main() {
     absWorkingDir: projectRoot,
     entryPoints: [input.entry],
     outfile: path.join(projectRoot, 'dist/viewer.bundle.js'),
+    loader: { '.png':'dataurl', '.webp':'dataurl' },
     bundle: true,
     write: false,
     metafile: true,
@@ -267,7 +268,7 @@ async function main() {
     output: {
       htmlBytes: htmlBytes.length,
       htmlSha256: htmlHash,
-      identicalHtmlFiles: ['dist/index.html', 'artifacts/room-walkthrough.html', 'docs/index.html'],
+      identicalHtmlFiles: ['dist/index.html', 'artifacts/room-walkthrough.html', 'docs/belarus/index.html'],
       bundleBytes: output[0].contents.length,
       externalImports: [],
       inlineModel: true,
@@ -282,8 +283,8 @@ async function main() {
     ],
   };
   await atomicWrite(path.join(projectRoot, 'dist/index.html'), htmlBytes);
-  await atomicWrite(path.join(projectRoot, 'docs/index.html'), htmlBytes);
-  await atomicWrite(path.join(projectRoot, 'docs/.nojekyll'), '');
+  await atomicWrite(path.join(projectRoot, 'docs/belarus/index.html'), htmlBytes);
+  await atomicWrite(path.join(projectRoot, 'docs/.nojekyll'), '\n');
   await atomicWrite(path.join(projectRoot, 'artifacts/room-walkthrough.html'), htmlBytes);
   await atomicWrite(path.join(projectRoot, 'artifacts/THIRD_PARTY_NOTICES.txt'), notices.text);
   await atomicWrite(path.join(projectRoot, 'artifacts/build-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

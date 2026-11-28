@@ -1,0 +1,19 @@
+# Геральдика и границы
+
+Проверено 29 ноября 2026 года. Набор содержит шесть областных гербов и отдельный городской герб Минска. Исходные SVG сохранены целиком. Для сайта созданы прозрачные PNG с сохранением пропорций, полного изображения и исходных цветов. Публикация концепта не является согласованием оформления для реального помещения.
+
+| Файл | Подпись | Вектор и автор по карточке файла | Статус или лицензия вектора | Указ и сверка признаков |
+|---|---|---|---|---|
+| brest | Брэсцкая вобласць | [Брестский облисполком](https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Brest_Region.svg) | PD-BY-exempt на странице файла | № 446 от 14.09.2004. Золотой зубр на красном поле под голубой главой с зубчатой границей. [Источник](https://gerb.brestobl.com/place/brestskaya-oblast/) |
+| vitebsk | Віцебская вобласць | [Leonid 2](https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Vitsebsk_Voblasts.svg) | CC BY-SA 3.0 | № 277 от 02.06.2009. Серебряный вооружённый всадник, красный щит, золотая корона и ветви с голубой лентой. [Источник](https://pravo.levonevsky.org/bazaby11/republic10/text398.htm) |
+| gomel | Гомельская вобласць | [Leonid 2](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Homyel_Voblast.svg) | CC BY-SA 3.0 | № 490 от 20.10.2005. Малый щит с рысью на серебряном кресте, лучник, рог, орёл и хоругвь. [Источник](https://geraldika.by/gerb-gomelskoj-oblasti/) |
+| grodno | Гродзенская вобласць | [Leonid 2](https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Hrodna_Voblasts.svg) | CC BY-SA 3.0 | № 279 от 14.06.2007. Золотой зубр на красном поле, городская корона и дубовые ветви. [Источник](https://geraldika.by/gerb-grodnenskoj-oblasti/) |
+| minsk_region | Мінская вобласць | [Leonid 2](https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Minsk_province.svg) | CC BY-SA 3.0 | № 595 от 22.11.2007. Три голубых волнистых пояса и малый герб города Минска. [Источник](https://prg.kz/document/?doc_id=38078951) |
+| mogilev | Магілёўская вобласць | [Kitikov](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Mohilev_Oblast.svg) | CC BY-SA 4.0 | № 1 от 03.01.2005. Могилёво-Братская Божия Матерь, три зелёных холма, три красных колоса и венок с голубой лентой. [Источник](https://geraldika.by/gerb-mogilevskoj-oblasti/) |
+| minsk_city | Мінск | [Дзяржаўны геральдычны рэгістр Рэспублікі Беларусь](https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D1%80%D0%B1_%D0%9C%D1%96%D0%BD%D1%81%D0%BA%D0%B0.svg) | PD-BY-exempt на странице файла | № 326 от 23.07.2012. Богородица, два ангела и два херувима на голубом щите. [Источник](https://www.heraldicum.ru/belarus/texts/2012_minsk.pdf) |
+
+Для работ Leonid 2 и Kitikov условия соответствующей лицензии распространяются также на растровые воспроизведения. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Сверены принадлежность, цветовые поля, основные фигуры и внешние элементы. Прямые издательские источники для Бреста и Минска указаны в карточках Commons. Остальные векторы являются воспроизведениями, а их попиксельное совпадение с цветными приложениями ко всем указам не подтверждено.
+
+## Карта
+
+Авторы границ — geoBoundaries и CIESIN. Использован архивный срез BLR ADM1, идентификатор BLR-ADM1-45462678, данные относятся к 2005 году. В слое семь геометрий: шесть областей и город Минск. Исходные полигоны упрощённой версии перепроецированы для панно в равнопромежуточную проекцию с опорной параллелью 53,5° с. ш. Цвет, штрихи и точка города добавлены для чтения в интерьере. Это декоративная карта в масштабе страны. [Метаданные](https://www.geoboundaries.org/api/current/gbOpen/BLR/ADM1/) · [Геометрия исходного среза](https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/BLR/ADM1/geoBoundaries-BLR-ADM1_simplified.geojson) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

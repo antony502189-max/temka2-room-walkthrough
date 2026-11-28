@@ -1,6 +1,8 @@
 # Комната 2 — прогулка в 3D
 
-[Открыть комнату](https://antony502189-max.github.io/temka2-room-walkthrough/)
+[Новая прогулка «Падарожжа па Беларусі»](https://antony502189-max.github.io/temka2-room-walkthrough/belarus/) · [Устройство панно](PANEL.md)
+
+[Открыть исходную комнату](https://antony502189-max.github.io/temka2-room-walkthrough/)
 
 Осматривайте интерьер прямо в браузере: WASD/стрелки — ходьба, перетаскивание — взгляд,
 «Управлять мышью» — свободный поворот, Esc — освободить курсор.
@@ -19,9 +21,9 @@ npm run build
 ```
 
 Проверено с Node.js 24.22.1. Точные версии зависимостей закреплены в package-lock.json.
-Сборка обновляет docs/index.html (GitHub Pages), artifacts/room-walkthrough.html
+Сборка обновляет docs/belarus/index.html (GitHub Pages), artifacts/room-walkthrough.html
 (автономный файл) и dist/index.html. Эти файлы содержат одинаковые байты.
-После изменения исходников пересоберите и закоммитьте docs/index.html.
+После изменения исходников пересоберите и закоммитьте docs/belarus/index.html.
 
 GitHub Pages: Settings → Pages → Deploy from a branch → main → /docs.
 Файл docs/.nojekyll отключает обработку Jekyll. Публикуется только docs/.

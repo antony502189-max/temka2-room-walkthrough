@@ -6,19 +6,30 @@ import { WalkController } from './WalkController.js';
 import { createNavigation } from './navigation_region.mjs';
 import { SoftwareRenderer } from './SoftwareRenderer.js';
 
+import { buildPanels, installReference } from './belarus-panel.js';
+import { exhibitView } from './panel-layout.js';
+
 const $ = (id) => document.getElementById(id);
 const canvas = $('scene');
 const data = JSON.parse($('room-navigation').textContent);
 const navigation = createNavigation(data);
+const panelWalkView = {...exhibitView, position:[7.98,data.eye_height,3.15],yaw:1.89,pitch:-.095};
+data.viewpoints.push(panelWalkView);
 const spawnFor = (point) => ({x:point.position[0],y:point.position[1],z:point.position[2],yaw:point.yaw,pitch:point.pitch||0});
 const touchDevice = matchMedia('(pointer: coarse)').matches;
-const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, .045, 100);
+const exhibitFov = () => Math.min(75, 2 * Math.atan(.73 / (innerWidth / innerHeight)) * 180 / Math.PI);
+const camera = new THREE.PerspectiveCamera(exhibitFov(), innerWidth/innerHeight, .045, 100);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#e7e4db');
 let renderer, model, ceiling, orbit, walk, loaded=false, started=false, mode='walk';
 let toastTimer, lastFrame=0, frameCount=0, sampleFrames=[], lastProof=0, lastRenderMs=0;
 let selectedView=data.spawn.id, showingHelp=false, savedWalk=null;
 const clockStart=performance.now();
+installReference();
+const referenceDialog=$('reference-dialog');
+$('reference').addEventListener('click',()=>{document.exitPointerLock?.();walk?.setEnabled(false);if(orbit)orbit.enabled=false;referenceDialog.showModal()});
+$('reference-close').addEventListener('click',()=>referenceDialog.close());
+referenceDialog.addEventListener('close',()=>{walk?.setEnabled(started&&mode==='walk');if(orbit)orbit.enabled=started&&mode==='orbit';canvas.focus()});
 
 function notify(message, duration=4200) {
   clearTimeout(toastTimer); $('toast').textContent=message; $('toast').hidden=false;
@@ -136,7 +147,9 @@ $('help-dialog').addEventListener('cancel',(e)=>{e.preventDefault();closeHelp();
 $('start').addEventListener('click',()=>{
   if(!loaded)return;
   started=true; $('welcome').hidden=true;$('viewpoints-panel').hidden=false;$('bottom-bar').hidden=false;
+  camera.fov=65;camera.updateProjectionMatrix();
   setMode('walk');
+  selectView(panelWalkView);
   if(!touchDevice)walk.requestPointerLock();
 });
 
@@ -190,6 +203,7 @@ async function init(){
         if(state.pointerLockError&&started)notify('Осматривайтесь, удерживая кнопку мыши и перетаскивая изображение.');
       }
     });
+    walk.teleport(spawnFor(exhibitView));
     progress(22,'Подготавливаем материалы…');
     await new Promise(requestAnimationFrame);
     const b64=$('room-model').textContent.trim();const raw=atob(b64);const bytes=new Uint8Array(raw.length);
@@ -201,6 +215,16 @@ async function init(){
     if(ceiling){
       ceiling.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.side=THREE.DoubleSide;o.material.color.set('#e5e2d8');o.material.roughness=.92;}});
     }
+    model.traverse(o=>{
+      for(const m of (Array.isArray(o.material)?o.material:[o.material])){
+        if(!m)continue;
+        if(m.name==='Material.002')m.color.setRGB(.40,.28,.205);
+        if(m.name==='Material.003')m.color.setRGB(.06,.032,.016);
+        if(m.name==='Material.015'){m.color.setRGB(.69,.50,.36);m.roughness=.34;}
+      }
+    });
+    scene.add(await buildPanels(!!renderer.isSoftwareRenderer));
+    scene.updateMatrixWorld(true);
     if(renderer.prepare)await renderer.prepare(scene);
     progress(85,'Готовим первый ракурс…');
     renderer.render(scene,camera);
@@ -248,7 +272,7 @@ function frame(now){
 }
 window.addEventListener('resize',()=>{
   if(!renderer)return;
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);
+  camera.fov=started?65:exhibitFov();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);
 });
 document.addEventListener('visibilitychange',()=>{lastFrame=0;if(document.hidden)endJoystick();});
 canvas.addEventListener('webglcontextlost',(e)=>{e.preventDefault();walk?.setEnabled(false);notify('3D-просмотр был приостановлен. Перезагрузите страницу, чтобы продолжить.',15000);});

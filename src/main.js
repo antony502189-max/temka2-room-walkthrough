@@ -6,15 +6,18 @@ import { WalkController } from './WalkController.js';
 import { createNavigation } from './navigation_region.mjs';
 import { SoftwareRenderer } from './SoftwareRenderer.js';
 
-import { buildPanels, installReference } from './belarus-panel.js';
-import { exhibitView } from './panel-layout.js';
+import { buildPanels, installReference, setReference } from './belarus-panel.js';
+import { exhibitView, polesieView } from './panel-layout.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('scene');
 const data = JSON.parse($('room-navigation').textContent);
 const navigation = createNavigation(data);
 const panelWalkView = {...exhibitView, position:[7.98,data.eye_height,3.15],yaw:1.89,pitch:-.095};
-data.viewpoints.push(panelWalkView);
+data.viewpoints.push(panelWalkView,polesieView);
+const openAtStorks=location.hash==='#aisty';
+const firstView=openAtStorks?polesieView:panelWalkView;
+const previewView=openAtStorks?{...polesieView,position:[5.24,1.40,10.62],yaw:-1.83,pitch:-.09}:exhibitView;
 const spawnFor = (point) => ({x:point.position[0],y:point.position[1],z:point.position[2],yaw:point.yaw,pitch:point.pitch||0});
 const touchDevice = matchMedia('(pointer: coarse)').matches;
 const exhibitFov = () => Math.min(75, 2 * Math.atan(.73 / (innerWidth / innerHeight)) * 180 / Math.PI);
@@ -25,7 +28,7 @@ let renderer, model, ceiling, orbit, walk, loaded=false, started=false, mode='wa
 let toastTimer, lastFrame=0, frameCount=0, sampleFrames=[], lastProof=0, lastRenderMs=0;
 let selectedView=data.spawn.id, showingHelp=false, savedWalk=null;
 const clockStart=performance.now();
-installReference();
+installReference(firstView.id);
 const referenceDialog=$('reference-dialog');
 $('reference').addEventListener('click',()=>{document.exitPointerLock?.();walk?.setEnabled(false);if(orbit)orbit.enabled=false;referenceDialog.showModal()});
 $('reference-close').addEventListener('click',()=>referenceDialog.close());
@@ -80,6 +83,7 @@ function setMode(next, resetOrbit=true) {
 function selectView(view) {
   if(!loaded)return;
   const next=spawnFor(view);
+  if(view.id==='aisty'||view.id==='belarus')setReference(view.id);
   if(mode==='walk')walk.teleport(next);
   else{
     camera.position.set(next.x,next.y,next.z);
@@ -149,7 +153,7 @@ $('start').addEventListener('click',()=>{
   started=true; $('welcome').hidden=true;$('viewpoints-panel').hidden=false;$('bottom-bar').hidden=false;
   camera.fov=65;camera.updateProjectionMatrix();
   setMode('walk');
-  selectView(panelWalkView);
+  selectView(firstView);
   if(!touchDevice)walk.requestPointerLock();
 });
 
@@ -203,7 +207,7 @@ async function init(){
         if(state.pointerLockError&&started)notify('Осматривайтесь, удерживая кнопку мыши и перетаскивая изображение.');
       }
     });
-    walk.teleport(spawnFor(exhibitView));
+    walk.teleport(spawnFor(previewView));
     progress(22,'Подготавливаем материалы…');
     await new Promise(requestAnimationFrame);
     const b64=$('room-model').textContent.trim();const raw=atob(b64);const bytes=new Uint8Array(raw.length);

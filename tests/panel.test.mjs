@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {panels,construction,exhibitView} from '../src/panel-layout.js';
+import {panels,construction,exhibitView,polesieWall,polesieView} from '../src/panel-layout.js';
 import {createNavigation} from '../src/navigation_region.mjs';
 const load=relative=>JSON.parse(readFileSync(new URL(relative,import.meta.url)));
 test('Both niches flank the door, the display view is navigable, and the relief sits inside the collision margin',()=>{
@@ -22,5 +22,20 @@ test('The measured artwork has six wave traces and eight raised symbols includin
       assert(rail.length>=7);
       for(const [top,bottom] of rail){assert(top[1]>bottom[1]);assert([...top,...bottom].every(Number.isFinite));}
     }
+  }
+});
+
+test('The Polesie viewpoint reaches the window recess with three reliefs and a two-edged river',()=>{
+  const nav=load('../assets/navigation.json');
+  assert(createNavigation(nav).contains(polesieView.position[0],polesieView.position[2]));
+  const {origin,width}=polesieWall;
+  assert(origin[2]>9.222 && origin[2]+width<13.963);
+  const {birds,river}=load('../assets/polesie/profiles.json');
+  assert.equal(birds.length,3);
+  assert(birds.every(outline=>outline.length>20));
+  assert(river.length>10);
+  assert(river.every(([top,bottom])=>top[1]>bottom[1]));
+  for(const poly of [...birds,...river]){
+    assert(poly.flat().every(v=>Number.isFinite(v) && v>=-.002 && v<=1.002));
   }
 });

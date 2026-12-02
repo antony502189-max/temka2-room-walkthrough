@@ -5,3 +5,7 @@ export const panels = [
 ];
 export const construction={acrylic:.006,standoff:.025,moduleLimit:1.35,joint:.004};
 export const exhibitView={id:'belarus',label:'Панно',position:[8.69,1.04,.50],yaw:2.158,pitch:.046};
+
+// Opposite the heraldry, the window recess faces –X. Its local U runs toward the window (+Z).
+export const polesieWall = {origin:[8.953,.083,9.235],width:4.71,height:2.16};
+export const polesieView = {id:'aisty',label:'Аисты у окна',position:[5.54,1.62,10.89],yaw:-1.775,pitch:-.135};
